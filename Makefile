@@ -15,8 +15,8 @@ down: ## Stop the Postgres container
 db-stop: ## Stop and remove the database volume
 	docker compose down -v
 
-run-backend: ## Run the Go backend (requires .env)
-	./backend/bin/server
+run-backend: ## Run the Go backend (requires .env and make build-backend)
+	go run ./backend/cmd/server
 
 test-backend: ## Run backend tests
 	cd backend && CGO_ENABLED=0 go test ./... -count=1
