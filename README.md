@@ -11,9 +11,9 @@
   <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-16-336791?style=flat&logo=postgresql&logoColor=white">
   <img alt="Tests" src="https://img.shields.io/badge/tests-17_e2e_passing-34d399?style=flat">
   <br>
-  <a href="https://github.com/euron-sde-team/uberclone/stargazers"><img alt="Star this repo" src="https://img.shields.io/github/stars/euron-sde-team/uberclone?style=social&label=Star%20this%20repo"></a>
-  <a href="https://github.com/euron-sde-team/uberclone/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/euron-sde-team/uberclone?style=flat&color=8b5cf6"></a>
-  <a href="https://github.com/euron-sde-team/uberclone/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat"></a>
+  <a href="https://github.com/euron-sde-team/ride-booking-app/stargazers"><img alt="Star this repo" src="https://img.shields.io/github/stars/euron-sde-team/ride-booking-app?style=social&label=Star%20this%20repo"></a>
+  <a href="https://github.com/euron-sde-team/ride-booking-app/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/euron-sde-team/ride-booking-app?style=flat&color=8b5cf6"></a>
+  <a href="https://github.com/euron-sde-team/ride-booking-app/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat"></a>
   <a href="https://euron.one/code-agent"><img alt="Built with Euron Code" src="https://img.shields.io/badge/built_with-Euron_Code-6d28d9?style=flat"></a>
 </p>
 
@@ -38,7 +38,7 @@ Prerequisites: Docker (for PostgreSQL) and Node.js 18+. Go is downloaded
 project-locally by `setup.sh` — nothing is installed system-wide.
 
 ```bash
-git clone https://github.com/euron-sde-team/uberclone.git
+git clone https://github.com/euron-sde-team/ride-booking-app.git
 cd uberclone
 
 ./setup.sh            # downloads Go into .toolchain/, copies .env.example -> .env
