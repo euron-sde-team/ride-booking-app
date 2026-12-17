@@ -45,6 +45,7 @@ export default function Login() {
               id="email"
               type="email"
               required
+              autoComplete="username"
               className="input"
               placeholder="you@example.com"
               value={email}
