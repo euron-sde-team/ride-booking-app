@@ -1,0 +1,22 @@
+name: uber-clone
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: uber-clone-db
+    environment:
+      POSTGRES_USER: uber
+      POSTGRES_PASSWORD: uber_secret
+      POSTGRES_DB: uber_clone
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uber -d uber_clone"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

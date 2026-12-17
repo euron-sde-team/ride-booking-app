@@ -1,0 +1,38 @@
+# Euron Code: local memory and findings stay out of git; rules and commands can be committed
+.euron/cache/
+.euron/knowledge/
+.euron/security/
+.euron/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+credentials.json
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Go
+backend/bin/
+backend/coverage.out
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local data
+pgdata/
