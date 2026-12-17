@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -12,6 +13,7 @@ import (
 	"time"
 
 	"github.com/euron-sde-team/uber-clone/backend/internal/config"
+	"github.com/euron-sde-team/uber-clone/backend/internal/db"
 	"github.com/euron-sde-team/uber-clone/backend/internal/httpapi"
 )
 
@@ -21,9 +23,32 @@ func main() {
 		log.Fatalf("config: %v", err)
 	}
 
+	// ---- connect database ----
+	ctx := context.Background()
+	pool, err := db.Connect(ctx, cfg.DatabaseURL)
+	if err != nil {
+		log.Fatalf("database: %v", err)
+	}
+	defer pool.Close()
+
+	// ---- run migrations ----
+	migrationDir := "migrations"
+	if _, err := os.Stat(migrationDir); os.IsNotExist(err) {
+		migrationDir = "../migrations" // running from backend/ with go run
+		if _, err := os.Stat(migrationDir); err != nil {
+			log.Fatalf("cannot find migrations directory (looked in ./migrations and ../migrations)")
+		}
+	}
+	if err := db.RunMigrations(ctx, pool,
+		fmt.Sprintf("%s/001_init.sql", migrationDir),
+		fmt.Sprintf("%s/002_seed.sql", migrationDir),
+	); err != nil {
+		log.Fatalf("migration: %v", err)
+	}
+
 	srv := &http.Server{
 		Addr:              ":" + cfg.Port,
-		Handler:           httpapi.NewRouter(cfg),
+		Handler:           httpapi.NewRouter(cfg, pool),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      15 * time.Second,

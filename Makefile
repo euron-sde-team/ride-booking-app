@@ -18,7 +18,7 @@ run-backend: ## Run the Go backend (requires .env)
 	./backend/bin/server
 
 build-backend: ## Build the Go binary
-	cd backend && go build -o bin/server ./cmd/server
+	cd backend && go build -ldflags="-linkmode=external -extldflags=-mmacosx-version-min=14.0" -o bin/server ./cmd/server && codesign --force --sign - bin/server
 
 test-backend: ## Run backend tests
 	cd backend && go test ./...
