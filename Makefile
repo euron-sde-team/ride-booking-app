@@ -1,4 +1,6 @@
-.PHONY: help up down db-start db-stop run-backend test-backend seed
+.PHONY: help up down db-stop run-backend test-backend seed
+
+export PATH := $(shell pwd)/.toolchain/go/bin:$(PATH)
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -13,10 +15,13 @@ db-stop: ## Stop and remove the database volume
 	docker compose down -v
 
 run-backend: ## Run the Go backend (requires .env)
-	cd backend && go run ./cmd/server
+	./backend/bin/server
+
+build-backend: ## Build the Go binary
+	cd backend && go build -o bin/server ./cmd/server
 
 test-backend: ## Run backend tests
 	cd backend && go test ./...
 
 seed: ## Apply schema and seed data
-	psql "$$DATABASE_URL" -f backend/migrations/001_init.sql -f backend/migrations/002_seed.sql
+	PGPASSWORD=uber_secret psql -h localhost -U uber -d uber_clone -f backend/migrations/001_init.sql -f backend/migrations/002_seed.sql
