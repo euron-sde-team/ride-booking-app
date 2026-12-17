@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/euron-sde-team/uber-clone/backend/internal/httpx"
+	"github.com/euron-sde-team/ride-booking-app/backend/internal/httpx"
 )
 
 // AllowAllCORS lets the Vite dev server on :5173 call the API from a browser.

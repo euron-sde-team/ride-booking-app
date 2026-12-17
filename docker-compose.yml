@@ -1,19 +1,19 @@
-name: uber-clone
+name: goroute
 
 services:
   db:
     image: postgres:16-alpine
-    container_name: uber-clone-db
+    container_name: goroute-db
     environment:
-      POSTGRES_USER: uber
-      POSTGRES_PASSWORD: uber_secret
-      POSTGRES_DB: uber_clone
+      POSTGRES_USER: goroute
+      POSTGRES_PASSWORD: goroute_secret
+      POSTGRES_DB: goroute
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U uber -d uber_clone"]
+      test: ["CMD-SHELL", "pg_isready -U goroute -d goroute"]
       interval: 5s
       timeout: 5s
       retries: 10

@@ -15,8 +15,8 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/euron-sde-team/uber-clone/backend/internal/config"
-	"github.com/euron-sde-team/uber-clone/backend/internal/httpx"
+	"github.com/euron-sde-team/ride-booking-app/backend/internal/config"
+	"github.com/euron-sde-team/ride-booking-app/backend/internal/httpx"
 )
 
 // Service holds what the auth handlers need.
@@ -47,7 +47,7 @@ func (s *Service) IssueToken(userID, role string) (string, error) {
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(s.cfg.JTTLifetime)),
 			IssuedAt:  jwt.NewNumericDate(time.Now()),
-			Issuer:    "uber-clone",
+			Issuer:    "goroute",
 		},
 	}
 	return jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(s.cfg.JWTSecret))

@@ -3,7 +3,7 @@ package auth
 import (
 	"time"
 
-	"github.com/euron-sde-team/uber-clone/backend/internal/config"
+	"github.com/euron-sde-team/ride-booking-app/backend/internal/config"
 )
 
 // testConfig builds a Config for unit tests (no env loading).

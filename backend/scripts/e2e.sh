@@ -22,8 +22,8 @@ login() { curl -s -X POST $BASE/api/auth/login -H 'Content-Type: application/jso
   -d "{\"email\":\"$1\",\"password\":\"password123\"}" | jsonget token; }
 
 echo "== login =="
-RIDER=$(login rider@uber.local)
-DRIVER=$(login driver@uber.local)
+RIDER=$(login rider@goroute.local)
+DRIVER=$(login driver@goroute.local)
 check "rider login" "true" "$([ ${#RIDER} -gt 20 ] && echo true || echo false)"
 check "driver login" "true" "$([ ${#DRIVER} -gt 20 ] && echo true || echo false)"
 

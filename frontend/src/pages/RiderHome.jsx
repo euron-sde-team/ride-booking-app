@@ -133,7 +133,7 @@ export default function RiderHome() {
           )}
 
           <button className="btn-primary w-full" disabled={!ready || busy || !estimate} onClick={book}>
-            {busy ? 'Booking…' : ready && estimate ? `Book uberclone · ${money(estimate.fare_cents)}` : 'Choose drop-off'}
+            {busy ? 'Booking…' : ready && estimate ? `Book goroute · ${money(estimate.fare_cents)}` : 'Choose drop-off'}
           </button>
         </div>
       </div>

@@ -40,7 +40,7 @@ export default function Signup() {
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-black tracking-tight">
-            uber<span className="text-brand-accent">clone</span>
+            Go<span className="text-brand-accent">Route</span>
           </h1>
           <p className="mt-1 text-sm text-gray-500">Create your account</p>
         </div>

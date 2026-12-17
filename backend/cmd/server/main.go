@@ -1,4 +1,4 @@
-// Command server runs the uber-clone backend.
+// Command server runs the GoRoute backend.
 package main
 
 import (
@@ -12,9 +12,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/euron-sde-team/uber-clone/backend/internal/config"
-	"github.com/euron-sde-team/uber-clone/backend/internal/db"
-	"github.com/euron-sde-team/uber-clone/backend/internal/httpapi"
+	"github.com/euron-sde-team/ride-booking-app/backend/internal/config"
+	"github.com/euron-sde-team/ride-booking-app/backend/internal/db"
+	"github.com/euron-sde-team/ride-booking-app/backend/internal/httpapi"
 )
 
 func main() {
@@ -60,7 +60,7 @@ func main() {
 	defer stop()
 
 	go func() {
-		log.Printf("uber-clone backend listening on %s (env=%s)", srv.Addr, cfg.Env)
+		log.Printf("GoRoute backend listening on %s (env=%s)", srv.Addr, cfg.Env)
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			log.Fatalf("server: %v", err)
 		}

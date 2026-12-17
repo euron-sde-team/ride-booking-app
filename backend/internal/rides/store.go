@@ -11,8 +11,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/euron-sde-team/uber-clone/backend/internal/auth"
-	"github.com/euron-sde-team/uber-clone/backend/internal/httpx"
+	"github.com/euron-sde-team/ride-booking-app/backend/internal/auth"
+	"github.com/euron-sde-team/ride-booking-app/backend/internal/httpx"
 )
 
 // Store talks to Postgres for rides, matching and ratings.

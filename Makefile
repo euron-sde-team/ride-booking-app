@@ -25,4 +25,4 @@ build-backend: ## Build the Go binary
 	cd backend && CGO_ENABLED=0 go build -o bin/server ./cmd/server
 
 seed: ## Apply schema and seed data
-	PGPASSWORD=uber_secret psql -h localhost -U uber -d uber_clone -f backend/migrations/001_init.sql -f backend/migrations/002_seed.sql
+	PGPASSWORD=goroute_secret psql -h localhost -U goroute -d goroute -f backend/migrations/001_init.sql -f backend/migrations/002_seed.sql

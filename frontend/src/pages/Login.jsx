@@ -30,7 +30,7 @@ export default function Login() {
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-black tracking-tight">
-            uber<span className="text-brand-accent">clone</span>
+            Go<span className="text-brand-accent">Route</span>
           </h1>
           <p className="mt-1 text-sm text-gray-500">Sign in to continue</p>
         </div>
@@ -77,7 +77,7 @@ export default function Login() {
         </form>
 
         <p className="mt-6 text-center text-xs text-gray-400">
-          Demo: rider@uber.local / driver@uber.local · password123
+          Demo: rider@goroute.local / driver@goroute.local · password123
         </p>
       </div>
     </div>

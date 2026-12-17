@@ -17,7 +17,7 @@ export default function Layout({ nav = [], children }) {
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
           <div className="flex items-center gap-6">
             <Link to={user?.role === 'driver' ? '/driver' : '/'} className="text-lg font-black tracking-tight">
-              uber<span className="text-brand-accent">clone</span>
+              Go<span className="text-brand-accent">Route</span>
             </Link>
             <nav className="hidden items-center gap-1 sm:flex">
               {nav.map((item) => (

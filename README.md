@@ -1,5 +1,5 @@
 <p align="center">
-  <b>uberclone</b> — a fullstack ride-hailing app: Go backend, PostgreSQL, React + Tailwind frontend.<br>
+  <b>GoRoute</b> — a fullstack ride-hailing clone: Go backend, PostgreSQL, React + Tailwind frontend.<br>
   Runs entirely on your machine. No external API keys.
 </p>
 
@@ -26,7 +26,7 @@
   <b><a href="#-contributing">Contributing</a></b>
 </p>
 
-**uberclone** is a production-shaped clone of Uber's core flow: a rider books a
+**GoRoute** is a production-shaped clone of Uber's core flow: a rider books a
 trip, the engine matches the nearest online driver, the driver drives the
 lifecycle (arrived → on trip → completed), and the rider rates the trip.
 Everything runs locally — Go 1.22 + PostgreSQL 16 (Docker) + React 19/Tailwind.
@@ -39,7 +39,7 @@ project-locally by `setup.sh` — nothing is installed system-wide.
 
 ```bash
 git clone https://github.com/euron-sde-team/ride-booking-app.git
-cd uberclone
+cd goroute
 
 ./setup.sh            # downloads Go into .toolchain/, copies .env.example -> .env
 make up               # starts PostgreSQL 16 in Docker (first run applies migrations + seed)
@@ -53,8 +53,8 @@ Open http://localhost:5173 and sign in with the demo accounts
 
 | Role | Email | What you can do |
 |------|-------|-----------------|
-| Rider | `rider@uber.local` | Book a trip, track the driver live, rate, see history |
-| Driver | `driver@uber.local` | Go online, accept requests, drive the trip flow, see earnings |
+| Rider | `rider@goroute.local` | Book a trip, track the driver live, rate, see history |
+| Driver | `driver@goroute.local` | Go online, accept requests, drive the trip flow, see earnings |
 
 Run both apps side by side: book as the rider, accept as the driver.
 

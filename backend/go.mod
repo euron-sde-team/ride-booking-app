@@ -1,4 +1,4 @@
-module github.com/euron-sde-team/uber-clone/backend
+module github.com/euron-sde-team/ride-booking-app/backend
 
 go 1.22
 

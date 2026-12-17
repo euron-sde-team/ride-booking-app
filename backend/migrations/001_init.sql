@@ -1,5 +1,5 @@
--- 001_init.sql  –  uber-clone schema
--- Run: psql -h localhost -U uber -d uber_clone -f backend/migrations/001_init.sql
+-- 001_init.sql  –  goroute schema
+-- Run: psql -h localhost -U goroute -d goroute -f backend/migrations/001_init.sql
 
 BEGIN;
 

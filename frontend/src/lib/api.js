@@ -1,7 +1,7 @@
 // api.js — small fetch wrapper for the backend.
 const BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8080'
 
-const TOKEN_KEY = 'uberclone_token'
+const TOKEN_KEY = 'goroute_token'
 
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY)
