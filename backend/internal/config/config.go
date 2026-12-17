@@ -24,9 +24,9 @@ type Config struct {
 // builds a Config. Missing required settings return an error listing them
 // by name; values are never logged.
 func Load() (*Config, error) {
-	_ = godotenv.Load(".env")            // when run from backend/
-	_ = godotenv.Load("../.env")         // when run from repo root
-	_ = godotenv.Load()                  // already-loaded values win
+	_ = godotenv.Load(".env")    // when run from backend/
+	_ = godotenv.Load("../.env") // when run from repo root
+	_ = godotenv.Load()          // already-loaded values win
 
 	cfg := &Config{
 		Port:        getEnv("PORT", "8080"),

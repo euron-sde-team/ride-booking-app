@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/euron-sde-team/uber-clone/backend/internal/httpx"
 )
 
 // AllowAllCORS lets the Vite dev server on :5173 call the API from a browser.
@@ -52,7 +54,7 @@ func recoverMiddleware(next http.Handler) http.Handler {
 		defer func() {
 			if err := recover(); err != nil {
 				log.Printf("panic on %s %s: %v", r.Method, r.URL.Path, err)
-				writeError(w, http.StatusInternalServerError, "internal server error")
+				httpx.WriteError(w, http.StatusInternalServerError, "internal server error")
 			}
 		}()
 		next.ServeHTTP(w, r)

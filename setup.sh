@@ -31,6 +31,7 @@ if [ ! -x "$GO_BIN" ]; then
 fi
 
 export PATH="$(pwd)/$TOOLCHAIN_DIR/go/bin:$PATH"
+export CGO_ENABLED=0
 
 echo "--> go $(go version | awk '{print $3}') ready"
 
