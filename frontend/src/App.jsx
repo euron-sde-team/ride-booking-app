@@ -8,6 +8,7 @@ import RiderHome from './pages/RiderHome.jsx'
 import RideTrack from './pages/RideTrack.jsx'
 import RiderHistory from './pages/RiderHistory.jsx'
 import Profile from './pages/Profile.jsx'
+import DriverDashboard from './pages/DriverDashboard.jsx'
 
 const RIDER_NAV = [
   { to: '/', label: 'Book', end: true },
@@ -15,12 +16,17 @@ const RIDER_NAV = [
   { to: '/profile', label: 'Profile' },
 ]
 
+const DRIVER_NAV = [
+  { to: '/driver', label: 'Dashboard', end: true },
+  { to: '/driver/profile', label: 'Profile' },
+]
+
 function RiderShell({ children }) {
-  return (
-    <Layout nav={RIDER_NAV}>
-      {children}
-    </Layout>
-  )
+  return <Layout nav={RIDER_NAV}>{children}</Layout>
+}
+
+function DriverShell({ children }) {
+  return <Layout nav={DRIVER_NAV}>{children}</Layout>
 }
 
 export default function App() {
@@ -71,15 +77,24 @@ export default function App() {
         }
       />
 
-      {/* driver app (P9) */}
+      {/* driver app */}
       <Route
-        path="/driver/*"
+        path="/driver"
         element={
           <ProtectedRoute role="driver">
-            <div className="card mx-auto max-w-md text-center text-gray-500">
-              <h2 className="text-lg font-bold text-gray-900">Driver dashboard</h2>
-              <p className="mt-1 text-sm">Coming in the next phase.</p>
-            </div>
+            <DriverShell>
+              <DriverDashboard />
+            </DriverShell>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/driver/profile"
+        element={
+          <ProtectedRoute role="driver">
+            <DriverShell>
+              <Profile />
+            </DriverShell>
           </ProtectedRoute>
         }
       />
