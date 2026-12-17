@@ -8,13 +8,13 @@ import "math"
 
 const (
 	// Fare components in cents. Uber-like but simplified for local dev.
-	baseFareCents     = 250  // $2.50 booking fee
-	perMinuteCents    = 35   // $0.35 per minute
-	perKmCents        = 175  // $1.75 per km
-	averageSpeedKmph  = 24.0 // assumed city average speed
-	minFareCents      = 500  // $5.00 minimum
-	congestionFactor  = 1.0  // fixed for local dev (no traffic API)
-	serviceFeeFactor = 1.10  // 10% service fee, like Uber's take rate
+	baseFareCents    = 250  // $2.50 booking fee
+	perMinuteCents   = 35   // $0.35 per minute
+	perKmCents       = 175  // $1.75 per km
+	averageSpeedKmph = 24.0 // assumed city average speed
+	minFareCents     = 500  // $5.00 minimum
+	congestionFactor = 1.0  // fixed for local dev (no traffic API)
+	serviceFeeFactor = 1.10 // 10% service fee, like Uber's take rate
 )
 
 // haversineKm returns the great-circle distance between two points in km.
@@ -31,9 +31,9 @@ func haversineKm(lat1, lon1, lat2, lon2 float64) float64 {
 
 // Estimate holds the computed trip estimate for a pickup/dropoff pair.
 type Estimate struct {
-	DistanceM  int `json:"distance_m"`  // metres
-	DurationS  int `json:"duration_s"`  // seconds
-	FareCents  int `json:"fare_cents"`  // total fare including fees, in cents
+	DistanceM  int `json:"distance_m"` // metres
+	DurationS  int `json:"duration_s"` // seconds
+	FareCents  int `json:"fare_cents"` // total fare including fees, in cents
 	DistanceKm float64
 }
 

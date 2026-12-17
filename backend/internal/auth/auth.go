@@ -295,6 +295,7 @@ func (s *Service) Middleware(next http.Handler) http.Handler {
 }
 
 // RequireRole wraps a handler so only one of the given roles may call it.
+// It must run after Middleware (which puts the claims into the context).
 func RequireRole(roles ...string) func(http.Handler) http.Handler {
 	allowed := make(map[string]bool, len(roles))
 	for _, r := range roles {
